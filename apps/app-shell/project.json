@@ -7,19 +7,29 @@
   "tags": [],
   "targets": {
     "build": {
-      "executor": "@angular/build:application",
-      "outputs": ["{options.outputPath}"],
+      "executor": "@nx/angular:webpack-browser",
+      "outputs": [
+        "{options.outputPath}"
+      ],
       "options": {
         "outputPath": "dist/apps/app-shell",
-        "browser": "apps/app-shell/src/main.ts",
         "tsConfig": "apps/app-shell/tsconfig.app.json",
         "assets": [
           {
             "glob": "**/*",
-            "input": "apps/app-shell/public"
+            "input": "apps/app-shell/public",
+            "output": "."
           }
         ],
-        "styles": ["apps/app-shell/src/styles.css"]
+        "styles": [
+          "apps/app-shell/src/styles.css"
+        ],
+        "main": "apps/app-shell/src/main.ts",
+        "index": "apps\\app-shell\\src\\index.html",
+        "customWebpackConfig": {
+          "path": "apps/app-shell/webpack.config.js"
+        },
+        "commonChunk": false
       },
       "configurations": {
         "production": {
@@ -35,7 +45,10 @@
               "maximumError": "8kb"
             }
           ],
-          "outputHashing": "all"
+          "outputHashing": "all",
+          "customWebpackConfig": {
+            "path": "apps/app-shell/webpack.prod.config.js"
+          }
         },
         "development": {
           "optimization": false,
@@ -47,7 +60,7 @@
     },
     "serve": {
       "continuous": true,
-      "executor": "@angular/build:dev-server",
+      "executor": "@nx/angular:dev-server",
       "configurations": {
         "production": {
           "buildTarget": "app-shell:build:production"
@@ -56,14 +69,20 @@
           "buildTarget": "app-shell:build:development"
         }
       },
-      "defaultConfiguration": "development"
+      "defaultConfiguration": "development",
+      "options": {
+        "port": 4200,
+        "publicHost": "http://localhost:4200"
+      }
     },
     "lint": {
       "executor": "@nx/eslint:lint"
     },
     "test": {
       "executor": "@nx/jest:jest",
-      "outputs": ["{workspaceRoot}/coverage/{projectRoot}"],
+      "outputs": [
+        "{workspaceRoot}/coverage/{projectRoot}"
+      ],
       "options": {
         "jestConfig": "apps/app-shell/jest.config.cts",
         "tsConfig": "apps/app-shell/tsconfig.spec.json"

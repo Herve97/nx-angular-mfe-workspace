@@ -2,7 +2,17 @@
   "name": "@university-portal/source",
   "version": "0.0.0",
   "license": "MIT",
-  "scripts": {},
+  "scripts": {
+    "start": "nx serve app-shell",
+    "build": "nx build app-shell",
+    "test": "nx test app-shell",
+    "lint": "nx lint app-shell",
+    "format": "nx format:write",
+    "format:check": "nx format:check",
+    "format:fix": "nx format:fix",
+    "format:write": "nx format:write",
+    "run:all": "node node_modules/@angular-architects/module-federation/src/server/mf-dev-server.js"
+  },
   "private": true,
   "dependencies": {
     "@angular/common": "~21.1.0",
@@ -15,6 +25,9 @@
     "rxjs": "~7.8.0"
   },
   "devDependencies": {
+    "@angular-architects/module-federation": "^20.0.0",
+    "@angular-architects/module-federation-runtime": "^20.0.0",
+    "@angular-devkit/build-angular": "~21.1.0",
     "@angular-devkit/core": "~21.1.0",
     "@angular-devkit/schematics": "~21.1.0",
     "@angular/build": "~21.1.0",
@@ -43,6 +56,7 @@
     "jest-environment-jsdom": "^30.0.2",
     "jest-preset-angular": "~16.0.0",
     "jest-util": "^30.0.2",
+    "ngx-build-plus": "^20.0.0",
     "nx": "22.4.5",
     "prettier": "~3.6.2",
     "ts-jest": "^29.4.0",
@@ -50,5 +64,8 @@
     "tslib": "^2.3.0",
     "typescript": "~5.9.2",
     "typescript-eslint": "^8.40.0"
+  },
+  "overrides": {
+    "webpack": "5.105.0"
   }
 }
