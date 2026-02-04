@@ -8,6 +8,7 @@
   "targets": {
     "build": {
       "executor": "@nx/angular:webpack-browser",
+      "syncGenerators": ["@juristr/nx-tailwind-sync:source-directives"],
       "outputs": [
         "{options.outputPath}"
       ],
@@ -61,6 +62,7 @@
     "serve": {
       "continuous": true,
       "executor": "@nx/angular:dev-server",
+      "syncGenerators": ["@juristr/nx-tailwind-sync:source-directives"],
       "configurations": {
         "production": {
           "buildTarget": "app-shell:build:production"
