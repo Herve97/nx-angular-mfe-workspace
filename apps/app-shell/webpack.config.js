@@ -10,5 +10,7 @@ module.exports = withModuleFederation({
 
   shared:{
     ...shareAll({ singleton: true, strictVersion: true, requiredVersion: 'auto' }),
-  }
+  },
+
+  sharedMappings: ['@university-portal/layout'],
 });
