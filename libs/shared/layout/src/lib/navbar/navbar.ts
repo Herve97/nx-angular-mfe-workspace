@@ -7,7 +7,7 @@ import { RouterLink } from '@angular/router';
   template: `
     <nav class="relative flex flex-wrap px-6 text-white items-center gap-4 bg-black">
       <div class="container mx-auto flex items-center gap-8">
-         <h1 class="text-2xl cursor-pointer" routerLink="/home">University Portal</h1>
+         <h1 class="text-2xl cursor-pointer" routerLink="/">University Portal</h1>
          <ul class="flex gap-4">
           <li class="cursor-pointer font-bold p-4 block">
             <a class="" routerLink="/academics">Academics</a>

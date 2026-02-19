@@ -3,7 +3,11 @@ import { loadRemoteModule } from '@angular-architects/module-federation'
 import { App } from './app'
 
 export const appRoutes: Route[] = [
-  // loadChildren: () =>
+  // {
+  //   path: '',
+  //   redirectTo: '/home',
+  //   pathMatch: 'full'
+  // },
   {
     path: 'home',
     loadComponent: () => import('./app').then(m => m.App)
