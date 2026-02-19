@@ -1,21 +1,22 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'lib-navbar',
-  imports: [],
+  imports: [RouterLink],
   template: `
     <nav class="relative flex flex-wrap px-6 text-white items-center gap-4 bg-black">
       <div class="container mx-auto flex items-center gap-8">
-         <h1>University Portal</h1>
+         <h1 class="text-2xl cursor-pointer" routerLink="/home">University Portal</h1>
          <ul class="flex gap-4">
-          <li>
-            <a class="" routerLink="/">Academics</a>
+          <li class="cursor-pointer font-bold p-4 block">
+            <a class="" routerLink="/academics">Academics</a>
           </li>
-          <li>
-            <a class="" routerLink="/">Finance</a>
+          <li class="cursor-pointer font-bold p-4 block">
+            <a class="" routerLink="/finance">Finance</a>
           </li>
-          <li>
-            <a class="" routerLink="/">Student Affairs</a>
+          <li class="cursor-pointer font-bold p-4 block">
+            <a class="" routerLink="/student-affairs">Student Affairs</a>
           </li>
          </ul>
       </div>

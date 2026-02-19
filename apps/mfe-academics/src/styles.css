@@ -1,1 +1,11 @@
 /* You can add global styles to this file, and also import other style files */
+/* @import "tailwindcss" source('./app'); */
+@import "tailwindcss" source('../../app-shell/src/app');
+
+/* nx-tailwind-sources:start */
+/* nx-tailwind-sources:end */
+@source "../../../libs/shared/layout";
+
+*{
+  margin: 0;
+}
