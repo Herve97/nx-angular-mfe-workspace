@@ -1,0 +1,27 @@
+{
+  "name": "features",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "projectType": "library",
+  "sourceRoot": "libs/shared/features/src",
+  "prefix": "lib",
+  "targets": {
+    "build": {
+      "executor": "@angular/build:ng-packagr",
+      "configurations": {
+        "production": {
+          "tsConfig": "libs/shared/features/tsconfig.lib.prod.json"
+        },
+        "development": {
+          "tsConfig": "libs/shared/features/tsconfig.lib.json"
+        }
+      },
+      "defaultConfiguration": "production"
+    },
+    "test": {
+      "executor": "@angular/build:unit-test",
+      "options": {
+        "tsConfig": "libs/shared/features/tsconfig.spec.json"
+      }
+    }
+  }
+}

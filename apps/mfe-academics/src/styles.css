@@ -3,6 +3,7 @@
 @import "tailwindcss" source('../../app-shell/src/app');
 
 /* nx-tailwind-sources:start */
+@source "..\..\..\libs\shared\layout";
 /* nx-tailwind-sources:end */
 @source "../../../libs/shared/layout";
 

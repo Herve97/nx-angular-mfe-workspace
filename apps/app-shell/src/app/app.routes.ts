@@ -9,6 +9,10 @@ export const appRoutes: Route[] = [
   //   pathMatch: 'full'
   // },
   {
+    path: 'login',
+    loadComponent: () => import('@university-portal/features').then(m => m.Login)
+  },
+  {
     path: 'home',
     loadComponent: () => import('./app').then(m => m.App)
   },

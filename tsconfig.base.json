@@ -3,6 +3,7 @@
   "compilerOptions": {
     "rootDir": ".",
     "sourceMap": true,
+    "strict": true,
     "declaration": false,
     "moduleResolution": "node",
     "emitDecoratorMetadata": true,
@@ -18,9 +19,16 @@
     "skipDefaultLibCheck": true,
     "baseUrl": ".",
     "paths": {
+      "@university-portal/features": [
+        "libs/shared/features/src/public-api.ts"
+      ],
+      "@university-portal/features/*": [
+        "libs/shared/features/src/*"
+      ],
       "@university-portal/layout": [
         "libs/shared/layout/src/public-api.ts"
       ]
+
     }
   },
   "exclude": [
