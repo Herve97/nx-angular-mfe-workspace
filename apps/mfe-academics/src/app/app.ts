@@ -1,9 +1,9 @@
 import { Component } from '@angular/core';
 import { RouterModule } from '@angular/router';
-import { NxWelcome } from './nx-welcome';
-
+// import { NxWelcome } from './nx-welcome';
+import { Sidebar } from '@university-portal/layout';
 @Component({
-  imports: [NxWelcome, RouterModule],
+  imports: [RouterModule, Sidebar],
   selector: 'app-root',
   templateUrl: './app.html',
   styleUrl: './app.css',

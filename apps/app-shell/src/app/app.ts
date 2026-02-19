@@ -1,8 +1,8 @@
 import { Component } from '@angular/core';
 import { RouterModule } from '@angular/router';
-import { Navbar } from '@university-portal/layout';
+import { Navbar, Sidebar } from '@university-portal/layout';
 @Component({
-  imports: [RouterModule, Navbar],
+  imports: [RouterModule, Navbar, Sidebar],
   selector: 'app-root',
   templateUrl: './app.html',
   styleUrl: './app.css',
